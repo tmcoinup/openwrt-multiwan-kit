@@ -1,0 +1,75 @@
+# 此文件由 firewall4 自动包含在 table inet fw4 内，禁止再次声明 table。
+# 只设置当前数据包的低 8 位 mark；不保存 ct mark，避免 WAN 回包再次查 WAN 表。
+
+# 内部网段和本地广播/组播必须继续查 main，不能被 WAN 默认路由送出。
+set multiwan_internal_v4 {
+	type ipv4_addr
+	flags interval
+	elements = {
+		192.168.1.0/24,
+		192.168.101.0/24, 192.168.102.0/24, 192.168.103.0/24,
+		192.168.104.0/24, 192.168.105.0/24, 192.168.106.0/24,
+		192.168.107.0/24, 192.168.108.0/24, 192.168.109.0/24,
+		192.168.110.0/24, 192.168.111.0/24, 192.168.112.0/24,
+		192.168.113.0/24, 192.168.114.0/24, 192.168.115.0/24,
+		192.168.116.0/24, 192.168.117.0/24, 192.168.118.0/24,
+		192.168.119.0/24, 192.168.120.0/24, 192.168.121.0/24,
+		192.168.122.0/24,
+		224.0.0.0/4, 255.255.255.255
+	}
+}
+
+chain multiwan_policy_prerouting {
+	type filter hook prerouting priority mangle; policy accept;
+
+	# `return` 只结束本套分类链，后续 firewall4 链仍会正常处理和过滤。
+	meta nfproto ipv4 ip daddr @multiwan_internal_v4 counter return comment "multiwan: internal destination uses main"
+
+	# VLAN 客户网段：lan101 到 lan122 一一绑定到同编号 WAN。
+	meta nfproto ipv4 iifname "lan101" counter meta mark set (meta mark & 0xffffff00) | 0x00000065 comment "multiwan: lan101 -> wan101"
+	meta nfproto ipv4 iifname "lan102" counter meta mark set (meta mark & 0xffffff00) | 0x00000066 comment "multiwan: lan102 -> wan102"
+	meta nfproto ipv4 iifname "lan103" counter meta mark set (meta mark & 0xffffff00) | 0x00000067 comment "multiwan: lan103 -> wan103"
+	meta nfproto ipv4 iifname "lan104" counter meta mark set (meta mark & 0xffffff00) | 0x00000068 comment "multiwan: lan104 -> wan104"
+	meta nfproto ipv4 iifname "lan105" counter meta mark set (meta mark & 0xffffff00) | 0x00000069 comment "multiwan: lan105 -> wan105"
+	meta nfproto ipv4 iifname "lan106" counter meta mark set (meta mark & 0xffffff00) | 0x0000006a comment "multiwan: lan106 -> wan106"
+	meta nfproto ipv4 iifname "lan107" counter meta mark set (meta mark & 0xffffff00) | 0x0000006b comment "multiwan: lan107 -> wan107"
+	meta nfproto ipv4 iifname "lan108" counter meta mark set (meta mark & 0xffffff00) | 0x0000006c comment "multiwan: lan108 -> wan108"
+	meta nfproto ipv4 iifname "lan109" counter meta mark set (meta mark & 0xffffff00) | 0x0000006d comment "multiwan: lan109 -> wan109"
+	meta nfproto ipv4 iifname "lan110" counter meta mark set (meta mark & 0xffffff00) | 0x0000006e comment "multiwan: lan110 -> wan110"
+	meta nfproto ipv4 iifname "lan111" counter meta mark set (meta mark & 0xffffff00) | 0x0000006f comment "multiwan: lan111 -> wan111"
+	meta nfproto ipv4 iifname "lan112" counter meta mark set (meta mark & 0xffffff00) | 0x00000070 comment "multiwan: lan112 -> wan112"
+	meta nfproto ipv4 iifname "lan113" counter meta mark set (meta mark & 0xffffff00) | 0x00000071 comment "multiwan: lan113 -> wan113"
+	meta nfproto ipv4 iifname "lan114" counter meta mark set (meta mark & 0xffffff00) | 0x00000072 comment "multiwan: lan114 -> wan114"
+	meta nfproto ipv4 iifname "lan115" counter meta mark set (meta mark & 0xffffff00) | 0x00000073 comment "multiwan: lan115 -> wan115"
+	meta nfproto ipv4 iifname "lan116" counter meta mark set (meta mark & 0xffffff00) | 0x00000074 comment "multiwan: lan116 -> wan116"
+	meta nfproto ipv4 iifname "lan117" counter meta mark set (meta mark & 0xffffff00) | 0x00000075 comment "multiwan: lan117 -> wan117"
+	meta nfproto ipv4 iifname "lan118" counter meta mark set (meta mark & 0xffffff00) | 0x00000076 comment "multiwan: lan118 -> wan118"
+	meta nfproto ipv4 iifname "lan119" counter meta mark set (meta mark & 0xffffff00) | 0x00000077 comment "multiwan: lan119 -> wan119"
+	meta nfproto ipv4 iifname "lan120" counter meta mark set (meta mark & 0xffffff00) | 0x00000078 comment "multiwan: lan120 -> wan120"
+	meta nfproto ipv4 iifname "lan121" counter meta mark set (meta mark & 0xffffff00) | 0x00000079 comment "multiwan: lan121 -> wan121"
+	meta nfproto ipv4 iifname "lan122" counter meta mark set (meta mark & 0xffffff00) | 0x0000007a comment "multiwan: lan122 -> wan122"
+
+	# 管理 LAN 固定 IP：192.168.1.11 到 .32 一一绑定 wan101 到 wan122。
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.11 counter meta mark set (meta mark & 0xffffff00) | 0x00000065 comment "multiwan: 192.168.1.11 -> wan101"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.12 counter meta mark set (meta mark & 0xffffff00) | 0x00000066 comment "multiwan: 192.168.1.12 -> wan102"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.13 counter meta mark set (meta mark & 0xffffff00) | 0x00000067 comment "multiwan: 192.168.1.13 -> wan103"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.14 counter meta mark set (meta mark & 0xffffff00) | 0x00000068 comment "multiwan: 192.168.1.14 -> wan104"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.15 counter meta mark set (meta mark & 0xffffff00) | 0x00000069 comment "multiwan: 192.168.1.15 -> wan105"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.16 counter meta mark set (meta mark & 0xffffff00) | 0x0000006a comment "multiwan: 192.168.1.16 -> wan106"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.17 counter meta mark set (meta mark & 0xffffff00) | 0x0000006b comment "multiwan: 192.168.1.17 -> wan107"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.18 counter meta mark set (meta mark & 0xffffff00) | 0x0000006c comment "multiwan: 192.168.1.18 -> wan108"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.19 counter meta mark set (meta mark & 0xffffff00) | 0x0000006d comment "multiwan: 192.168.1.19 -> wan109"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.20 counter meta mark set (meta mark & 0xffffff00) | 0x0000006e comment "multiwan: 192.168.1.20 -> wan110"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.21 counter meta mark set (meta mark & 0xffffff00) | 0x0000006f comment "multiwan: 192.168.1.21 -> wan111"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.22 counter meta mark set (meta mark & 0xffffff00) | 0x00000070 comment "multiwan: 192.168.1.22 -> wan112"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.23 counter meta mark set (meta mark & 0xffffff00) | 0x00000071 comment "multiwan: 192.168.1.23 -> wan113"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.24 counter meta mark set (meta mark & 0xffffff00) | 0x00000072 comment "multiwan: 192.168.1.24 -> wan114"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.25 counter meta mark set (meta mark & 0xffffff00) | 0x00000073 comment "multiwan: 192.168.1.25 -> wan115"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.26 counter meta mark set (meta mark & 0xffffff00) | 0x00000074 comment "multiwan: 192.168.1.26 -> wan116"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.27 counter meta mark set (meta mark & 0xffffff00) | 0x00000075 comment "multiwan: 192.168.1.27 -> wan117"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.28 counter meta mark set (meta mark & 0xffffff00) | 0x00000076 comment "multiwan: 192.168.1.28 -> wan118"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.29 counter meta mark set (meta mark & 0xffffff00) | 0x00000077 comment "multiwan: 192.168.1.29 -> wan119"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.30 counter meta mark set (meta mark & 0xffffff00) | 0x00000078 comment "multiwan: 192.168.1.30 -> wan120"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.31 counter meta mark set (meta mark & 0xffffff00) | 0x00000079 comment "multiwan: 192.168.1.31 -> wan121"
+	meta nfproto ipv4 iifname "br-lan" ip saddr 192.168.1.32 counter meta mark set (meta mark & 0xffffff00) | 0x0000007a comment "multiwan: 192.168.1.32 -> wan122"
+}

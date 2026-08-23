@@ -1,0 +1,252 @@
+
+config pbr 'config'
+	option enabled '0'
+	option fw_mask '00ff0000'
+	option ipv6_enabled '0'
+	option nft_rule_counter '0'
+	option nft_set_auto_merge '1'
+	option nft_set_counter '0'
+	option nft_set_flags_interval '1'
+	option nft_set_flags_timeout '0'
+	option nft_set_policy 'performance'
+	option nft_user_set_counter '0'
+	option procd_boot_trigger_delay '5000'
+	option procd_reload_delay '0'
+	option resolver_set 'dnsmasq.nftset'
+	option strict_enforcement '1'
+	option uplink_interface 'wan101'
+	option uplink_interface6 'wan6'
+	option uplink_ip_rules_priority '30000'
+	option uplink_mark '00010000'
+	option verbosity '2'
+	list ignored_interface 'vpnserver'
+	list lan_device 'br-lan'
+	list resolver_instance '*'
+	list webui_supported_protocol 'all'
+	list webui_supported_protocol 'tcp'
+	list webui_supported_protocol 'udp'
+	list webui_supported_protocol 'tcp udp'
+	list webui_supported_protocol 'icmp'
+	option config_compat '26'
+	option config_version '1.2.2-r18'
+
+config include
+	option path '/usr/share/pbr/pbr.user.dnsprefetch'
+	option enabled '0'
+
+config include
+	option path '/usr/share/pbr/pbr.user.aws'
+	option enabled '0'
+
+config include
+	option path '/usr/share/pbr/pbr.user.netflix'
+	option enabled '0'
+
+config dns_policy
+	option name 'Redirect Local IP DNS'
+	option src_addr '192.168.1.5'
+	option dest_dns '1.1.1.1'
+	option enabled '0'
+
+config policy
+	option name 'Ignore Local Requests'
+	option interface 'ignore'
+	option dest_addr '10.0.0.0/24 10.0.1.0/24 192.168.100.0/24 192.168.1.0/24'
+	option enabled '0'
+
+config policy
+	option name 'Plex/Emby Local Server'
+	option interface 'wan'
+	option src_port '8096 8920 32400'
+	option enabled '0'
+
+config policy
+	option name 'Plex/Emby Remote Servers'
+	option interface 'wan'
+	option dest_addr 'plex.tv my.plexapp.com emby.media app.emby.media tv.emby.media'
+	option enabled '0'
+
+config policy
+	option name 'lan101_to_wan101'
+	option src_addr '192.168.101.0/24'
+	option interface 'wan101'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan102_to_wan102'
+	option src_addr '192.168.102.0/24'
+	option interface 'wan102'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan103_to_wan103'
+	option src_addr '192.168.103.0/24'
+	option interface 'wan103'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan104_to_wan104'
+	option src_addr '192.168.104.0/24'
+	option interface 'wan104'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan105_to_wan105'
+	option src_addr '192.168.105.0/24'
+	option interface 'wan105'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan106_to_wan106'
+	option src_addr '192.168.106.0/24'
+	option interface 'wan106'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan107_to_wan107'
+	option src_addr '192.168.107.0/24'
+	option interface 'wan107'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan108_to_wan108'
+	option src_addr '192.168.108.0/24'
+	option interface 'wan108'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan109_to_wan109'
+	option src_addr '192.168.109.0/24'
+	option interface 'wan109'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan110_to_wan110'
+	option src_addr '192.168.110.0/24'
+	option interface 'wan110'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan111_to_wan111'
+	option src_addr '192.168.111.0/24'
+	option interface 'wan111'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan112_to_wan112'
+	option src_addr '192.168.112.0/24'
+	option interface 'wan112'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan113_to_wan113'
+	option src_addr '192.168.113.0/24'
+	option interface 'wan113'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan114_to_wan114'
+	option src_addr '192.168.114.0/24'
+	option interface 'wan114'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan115_to_wan115'
+	option src_addr '192.168.115.0/24'
+	option interface 'wan115'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan116_to_wan116'
+	option src_addr '192.168.116.0/24'
+	option interface 'wan116'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan117_to_wan117'
+	option src_addr '192.168.117.0/24'
+	option interface 'wan117'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan118_to_wan118'
+	option src_addr '192.168.118.0/24'
+	option interface 'wan118'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan119_to_wan119'
+	option src_addr '192.168.119.0/24'
+	option interface 'wan119'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan120_to_wan120'
+	option src_addr '192.168.120.0/24'
+	option interface 'wan120'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan121_to_wan121'
+	option src_addr '192.168.121.0/24'
+	option interface 'wan121'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'lan122_to_wan122'
+	option src_addr '192.168.122.0/24'
+	option interface 'wan122'
+	option chain 'forward'
+	option enabled '1'
+
+config policy
+	option name 'pc11_to_wan101'
+	option src_addr '192.168.1.11/32'
+	option chain 'forward'
+	option interface 'wan101'
+
+config policy
+	option name 'pc12_to_wan102'
+	option src_addr '192.168.1.12/32'
+	option chain 'forward'
+	option interface 'wan102'
+
+config policy
+	option name 'pc13_to_wan103'
+	option src_addr '192.168.1.13/32'
+	option chain 'forward'
+	option interface 'wan103'
+
+config policy
+	option name 'pc14_to_wan104'
+	option src_addr '192.168.1.14/32'
+	option chain 'forward'
+	option interface 'wan104'
+
+config policy
+	option name 'pc15_to_wan105'
+	option src_addr '192.168.1.15/32'
+	option chain 'forward'
+	option interface 'wan105'
+

@@ -1,0 +1,34 @@
+#
+# reserved values
+#
+128	prelocal
+255	local
+254	main
+253	default
+0	unspec
+#
+# local
+#
+#1	inr.ruhep
+101 wan101
+102 wan102
+103 wan103
+104 wan104
+105 wan105
+106 wan106
+107 wan107
+108 wan108
+109 wan109
+110 wan110
+111 wan111
+112 wan112
+113 wan113
+114 wan114
+115 wan115
+116 wan116
+117 wan117
+118 wan118
+119 wan119
+120 wan120
+121 wan121
+122 wan122

@@ -1,0 +1,18 @@
+#!/bin/sh
+# shellcheck shell=dash
+
+case "$1 $2" in
+	'rule show')
+		[ -r "${MW_MOCK_RULES:?}" ] && cat "$MW_MOCK_RULES"
+		;;
+	'rule add')
+		echo '101: from all fwmark 0x65/0xff lookup 101' >> "${MW_MOCK_RULES:?}"
+		;;
+	'route show')
+		[ -r "${MW_MOCK_ROUTES:?}" ] && cat "$MW_MOCK_ROUTES"
+		;;
+	'route add')
+		echo 'unreachable default metric 42760' >> "${MW_MOCK_ROUTES:?}"
+		;;
+	*) exit 1 ;;
+esac

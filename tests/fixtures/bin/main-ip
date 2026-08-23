@@ -1,0 +1,21 @@
+#!/bin/sh
+# shellcheck shell=dash
+
+routes="${MW_MOCK_MAIN_ROUTES:?}"
+case "$1 $2" in
+	'route show')
+		cat "$routes"
+		;;
+	'route del')
+		# 测试只维护两条 multiwan main 路由，删除时清空后由 replace 重建。
+		: > "$routes"
+		;;
+	'route replace')
+		if [ "$3" = 'default' ]; then
+			printf 'default via %s dev %s src %s metric %s\n' "$5" "$7" "$9" "${11}" >> "$routes"
+		else
+			printf '%s dev %s src %s metric %s\n' "$3" "$5" "$7" "$9" >> "$routes"
+		fi
+		;;
+	*) exit 1 ;;
+esac

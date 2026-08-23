@@ -1,0 +1,31 @@
+#!/bin/sh
+# shellcheck shell=dash
+
+# DHCP 路由由 network.wanNNN.ip4table 原生维护。本 hotplug 只补齐安全护栏，
+# 不再把 192.168.30.152/24 错当成网络前缀，也绝不 flush 整张策略表。
+
+ROUTE_GUARD='/usr/libexec/multiwan-health/route-guard.sh'
+
+case "${INTERFACE:-}" in
+	wan10[1-9]|wan11[0-9]|wan12[0-2]) ;;
+	*) exit 0 ;;
+esac
+
+case "${ACTION:-}" in
+	ifup|ifupdate|ifdown)
+		"$ROUTE_GUARD" "$INTERFACE" >/dev/null 2>&1 || \
+			logger -t multiwan-route -p daemon.err \
+			"接口=$INTERFACE 事件=$ACTION 安全护栏同步失败"
+
+		# ifdown 的 netifd 清理可能晚于 hotplug，延迟复核确保 unreachable
+		# 默认路由最终仍存在；后台执行不会阻塞其他接口事件。
+		if [ "$ACTION" = 'ifdown' ]; then
+			(
+				sleep 1
+				"$ROUTE_GUARD" "$INTERFACE" >/dev/null 2>&1
+			) &
+		fi
+		;;
+esac
+
+exit 0

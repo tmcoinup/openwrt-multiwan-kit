@@ -1,0 +1,17 @@
+#!/bin/sh
+# shellcheck shell=dash
+
+key="${3:-}"
+case "$key" in
+	multiwan-health.main.healthy_interval) echo 10 ;;
+	multiwan-health.main.suspect_interval) echo 2 ;;
+	multiwan-health.main.no_ip_interval) echo 5 ;;
+	multiwan-health.main.warmup_seconds) echo 8 ;;
+	multiwan-health.main.fail_threshold) echo 3 ;;
+	multiwan-health.main.recover_threshold) echo 2 ;;
+	multiwan-health.main.probe_timeout) echo 1 ;;
+	multiwan-health.main.restart_on_failure) echo 1 ;;
+	multiwan-health.main.restart_hold_seconds) echo 1 ;;
+	multiwan-health.main.unreachable_metric) echo 42760 ;;
+	*) exit 1 ;;
+esac

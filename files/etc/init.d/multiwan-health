@@ -1,0 +1,80 @@
+#!/bin/sh /etc/rc.common
+# shellcheck shell=dash disable=SC2034
+
+# procd 为每个 WAN 注册独立实例，实现真正并发探测；另有一个实例只管理
+# 路由器自身的 main 默认出口。任何 worker 崩溃只会重启自己。
+
+USE_PROCD=1
+START=95
+STOP=10
+
+SERVICE_DIR='/usr/libexec/multiwan-health'
+
+config_value() {
+	local key="$1" default_value="$2" value
+	value=$(uci -q get "multiwan-health.main.$key" 2>/dev/null) || value=''
+	[ -n "$value" ] || value="$default_value"
+	printf '%s\n' "$value"
+}
+
+start_worker_instance() {
+	local iface="$1"
+	procd_open_instance "$iface"
+	procd_set_param command "$SERVICE_DIR/worker.sh" "$iface"
+	procd_set_param respawn 3600 5 5
+	# worker 正常 sleep 最长 10 秒；给 SIGTERM 足够时间执行中断补偿 up。
+	procd_set_param term_timeout 15
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_close_instance
+}
+
+start_main_route_instance() {
+	procd_open_instance 'main-route'
+	procd_set_param command "$SERVICE_DIR/main-route.sh"
+	procd_set_param respawn 3600 5 5
+	procd_set_param term_timeout 15
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_close_instance
+}
+
+start_service() {
+	local enabled first last id manage_main
+	enabled=$(config_value enabled 0)
+	[ "$enabled" = '1' ] || return 0
+
+	first=$(config_value first_id 101)
+	last=$(config_value last_id 122)
+	manage_main=$(config_value manage_main_route 1)
+	if [ "$first" != '101' ] || [ "$last" != '122' ]; then
+		logger -t multiwan-health -p daemon.err \
+			"非法接口范围 first=$first last=$last，必须固定为101..122"
+		return 1
+	fi
+	case "$manage_main" in 0|1) ;; *) logger -t multiwan-health -p daemon.err \
+		"非法manage_main_route=$manage_main"; return 1 ;; esac
+
+	if ! "$SERVICE_DIR/route-guard.sh" --all; then
+		logger -t multiwan-health -p daemon.err '初始化策略表安全护栏失败，拒绝启动worker'
+		return 1
+	fi
+
+	id="$first"
+	while [ "$id" -le "$last" ]; do
+		start_worker_instance "wan$id"
+		id=$((id + 1))
+	done
+
+	[ "$manage_main" = '1' ] && start_main_route_instance
+}
+
+stop_service() {
+	# 即使 main-route 进程已异常退出，也使用同一把锁清理本服务拥有的路由。
+	"$SERVICE_DIR/main-route.sh" --cleanup >/dev/null 2>&1 || true
+}
+
+service_triggers() {
+	procd_add_reload_trigger 'multiwan-health'
+	procd_add_reload_trigger 'network'
+}

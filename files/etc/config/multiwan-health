@@ -1,0 +1,42 @@
+config health 'main'
+	# 是否启动健康检查。部署脚本完成全部校验后才会启用。
+	option enabled '1'
+
+	# 需要管理的 WAN VLAN 编号范围，对应 wan101 到 wan122。
+	option first_id '101'
+	option last_id '122'
+
+	# nft 源 IP 分类所见的 LAN 入接口，以及验收时使用的 firewall zone 名。
+	option policy_lan_iif 'br-lan'
+	option lan_zone_name 'lan'
+	option wan_zone_name 'wan'
+
+	# 正常状态每 10 秒检查一次；故障可疑状态仍会快速复核。
+	option healthy_interval '10'
+	option suspect_interval '2'
+	option no_ip_interval '10'
+
+	# 新地址需要先等待网络栈稳定，避免 DHCP 刚完成就被误判。
+	option warmup_seconds '5'
+
+	# 连续失败 3 次才重启；连续成功 2 次才解除本轮重启锁。
+	option fail_threshold '3'
+	option recover_threshold '2'
+
+	# BusyBox ping 自带超时，不依赖系统中不存在的 timeout 命令。
+	option probe_timeout '1'
+
+	# 每个故障周期仅重启一次对应逻辑接口，禁止形成重启风暴。
+	option restart_on_failure '1'
+	option restart_hold_seconds '1'
+
+	# 是否为路由器自身流量选择一个健康 WAN 作为主表默认出口。
+	option manage_main_route '1'
+	option main_route_interval '10'
+	option main_route_metric '10'
+
+	# 稳定状态每 6 个循环低频复核一次不可达护栏，避免高频 fork。
+	option guard_recheck_cycles '6'
+
+	# 自定义表中的高 metric 不可达路由用于阻止空表回落到 main 串线。
+	option unreachable_metric '42760'

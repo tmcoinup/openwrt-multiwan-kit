@@ -1,0 +1,570 @@
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	list ipaddr '127.0.0.1/8'
+
+config globals 'globals'
+	option dhcp_default_duid '0004cf53a484cb534fbdaef185ddd0d8230c'
+	option ula_prefix 'fd9e:c285:600a::/48'
+	option packet_steering '1'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'lan2'
+	list ports 'lan3'
+	list ports 'lan4'
+
+config interface 'lan'
+	option device 'br-lan'
+	option proto 'static'
+	list ipaddr '192.168.1.1/24'
+	option ip6assign '60'
+
+config device
+	option name 'wan'
+	option macaddr '24:cf:24:1b:1d:56'
+
+config interface 'wan'
+	option device 'wan'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan6'
+	option device 'wan'
+	option proto 'dhcpv6'
+	option auto '0'
+	option reqaddress 'try'
+	option reqprefix 'auto'
+	option norelease '1'
+	option multipath 'off'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '101'
+	option name 'wan101'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '102'
+	option name 'wan102'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '103'
+	option name 'wan103'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '104'
+	option name 'wan104'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '105'
+	option name 'wan105'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '106'
+	option name 'wan106'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '107'
+	option name 'wan107'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '108'
+	option name 'wan108'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '109'
+	option name 'wan109'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '110'
+	option name 'wan110'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '111'
+	option name 'wan111'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '112'
+	option name 'wan112'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '113'
+	option name 'wan113'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '114'
+	option name 'wan114'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '115'
+	option name 'wan115'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '116'
+	option name 'wan116'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '117'
+	option name 'wan117'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '118'
+	option name 'wan118'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '119'
+	option name 'wan119'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '120'
+	option name 'wan120'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '121'
+	option name 'wan121'
+
+config device
+	option type '8021q'
+	option ifname 'wan'
+	option vid '122'
+	option name 'wan122'
+
+config interface 'wan101'
+	option device 'wan101'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan102'
+	option device 'wan102'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan103'
+	option device 'wan103'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan104'
+	option device 'wan104'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan105'
+	option device 'wan105'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan106'
+	option device 'wan106'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan107'
+	option device 'wan107'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan108'
+	option device 'wan108'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan109'
+	option device 'wan109'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan110'
+	option device 'wan110'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan111'
+	option device 'wan111'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan112'
+	option device 'wan112'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan113'
+	option device 'wan113'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan114'
+	option device 'wan114'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan115'
+	option device 'wan115'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan116'
+	option device 'wan116'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan117'
+	option device 'wan117'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan118'
+	option device 'wan118'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan119'
+	option device 'wan119'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan120'
+	option device 'wan120'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan121'
+	option device 'wan121'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config interface 'wan122'
+	option device 'wan122'
+	option proto 'dhcp'
+	option multipath 'off'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '101'
+	option name 'lan101'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '102'
+	option name 'lan102'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '103'
+	option name 'lan103'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '104'
+	option name 'lan104'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '105'
+	option name 'lan105'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '106'
+	option name 'lan106'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '107'
+	option name 'lan107'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '108'
+	option name 'lan108'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '109'
+	option name 'lan109'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '110'
+	option name 'lan110'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '111'
+	option name 'lan111'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '112'
+	option name 'lan112'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '113'
+	option name 'lan113'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '114'
+	option name 'lan114'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '115'
+	option name 'lan115'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '116'
+	option name 'lan116'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '117'
+	option name 'lan117'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '118'
+	option name 'lan118'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '119'
+	option name 'lan119'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '120'
+	option name 'lan120'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '121'
+	option name 'lan121'
+
+config device
+	option type '8021q'
+	option ifname 'br-lan'
+	option vid '122'
+	option name 'lan122'
+
+config interface 'lan101'
+	option device 'lan101'
+	option proto 'static'
+	option ipaddr '192.168.101.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan102'
+	option device 'lan102'
+	option proto 'static'
+	option ipaddr '192.168.102.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan103'
+	option device 'lan103'
+	option proto 'static'
+	option ipaddr '192.168.103.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan104'
+	option device 'lan104'
+	option proto 'static'
+	option ipaddr '192.168.104.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan105'
+	option device 'lan105'
+	option proto 'static'
+	option ipaddr '192.168.105.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan106'
+	option device 'lan106'
+	option proto 'static'
+	option ipaddr '192.168.106.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan107'
+	option device 'lan107'
+	option proto 'static'
+	option ipaddr '192.168.107.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan108'
+	option device 'lan108'
+	option proto 'static'
+	option ipaddr '192.168.108.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan109'
+	option device 'lan109'
+	option proto 'static'
+	option ipaddr '192.168.109.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan110'
+	option device 'lan110'
+	option proto 'static'
+	option ipaddr '192.168.110.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan111'
+	option device 'lan111'
+	option proto 'static'
+	option ipaddr '192.168.111.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan112'
+	option device 'lan112'
+	option proto 'static'
+	option ipaddr '192.168.112.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan113'
+	option device 'lan113'
+	option proto 'static'
+	option ipaddr '192.168.113.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan114'
+	option device 'lan114'
+	option proto 'static'
+	option ipaddr '192.168.114.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan115'
+	option device 'lan115'
+	option proto 'static'
+	option ipaddr '192.168.115.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan116'
+	option device 'lan116'
+	option proto 'static'
+	option ipaddr '192.168.116.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan117'
+	option device 'lan117'
+	option proto 'static'
+	option ipaddr '192.168.117.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan118'
+	option device 'lan118'
+	option proto 'static'
+	option ipaddr '192.168.118.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan119'
+	option device 'lan119'
+	option proto 'static'
+	option ipaddr '192.168.119.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan120'
+	option device 'lan120'
+	option proto 'static'
+	option ipaddr '192.168.120.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan121'
+	option device 'lan121'
+	option proto 'static'
+	option ipaddr '192.168.121.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'lan122'
+	option device 'lan122'
+	option proto 'static'
+	option ipaddr '192.168.122.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+

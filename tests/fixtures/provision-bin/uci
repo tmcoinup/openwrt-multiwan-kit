@@ -1,0 +1,53 @@
+#!/bin/sh
+# shellcheck shell=dash
+
+# fresh-provision 行为 fixture：记录所有调用；不存在的 get/delete 返回非零，
+# 用于捕获 `set -e` 下裸 `uci -q delete` 会让一键脚本中断的问题。
+
+printf '%s\n' "$*" >> "${MW_MOCK_UCI_LOG:?}"
+
+[ "${1:-}" = '-q' ] && shift
+action="${1:-}"
+[ "$#" -eq 0 ] || shift
+
+case "$action" in
+	get)
+		if [ "${MW_MOCK_HEALTH_EXIST:-0}" = '1' ]; then
+			case "${1:-}" in
+				multiwan-health.main) printf 'health\n'; exit 0 ;;
+				multiwan-health.main.healthy_interval) printf '77\n'; exit 0 ;;
+			esac
+		fi
+		if [ "${MW_MOCK_UCI_EXIST_FORWARD:-0}" = '1' ]; then
+			case "${1:-}" in
+				'firewall.@forwarding[0].src') printf 'lan\n'; exit 0 ;;
+				'firewall.@forwarding[0].dest') printf 'wan\n'; exit 0 ;;
+			esac
+		fi
+		if [ "${MW_MOCK_UCI_EXIST_WAN:-0}" = '1' ]; then
+			case "${1:-}" in
+				network.wan10[1-9]|network.wan11[0-9]|network.wan12[0-2])
+					printf 'interface\n'
+					exit 0
+					;;
+			esac
+		fi
+		exit 1
+		;;
+	show)
+		if [ "${MW_MOCK_UCI_EXIST_FORWARD:-0}" = '1' ] && [ "${1:-}" = 'firewall' ]; then
+			printf 'firewall.@forwarding[0]=forwarding\n'
+			exit 0
+		fi
+		exit 1
+		;;
+	delete)
+		exit 1
+		;;
+	set|add_list|commit)
+		exit 0
+		;;
+	*)
+		exit 2
+		;;
+esac

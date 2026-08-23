@@ -1,0 +1,5 @@
+#!/bin/sh
+# shellcheck shell=dash
+
+printf '%s\n' "$*" >> "${MW_MOCK_GUARD:?}"
+[ "${MW_MOCK_GUARD_FAIL:-0}" != '1' ]

@@ -1,0 +1,71 @@
+#!/bin/sh
+
+
+[ "$ACTION" = "ifup" ] || [ "$ACTION" = "ifupdate" ] || exit 0
+
+
+case "$INTERFACE" in
+
+wan101|wan102|wan103|wan104|wan105|wan106|wan107|wan108|wan109|wan110|wan111|wan112|wan113|wan114|wan115|wan116|wan117|wan118|wan119|wan120|wan121|wan122)
+
+
+TABLE=${INTERFACE#wan}
+
+DEV=$(uci get network.$INTERFACE.device)
+
+
+# 清空旧表
+
+ip route flush table $TABLE
+
+
+#
+# 获取接口地址
+#
+
+ADDR=$(ip -4 addr show dev $DEV | awk '/inet / {print $2}')
+
+
+if [ -z "$ADDR" ]
+then
+
+    # 没有IP
+    ip route add unreachable default table $TABLE
+
+    exit 0
+
+fi
+
+
+
+#
+# 添加直连网络
+#
+
+ip route add $ADDR dev $DEV table $TABLE
+
+
+
+#
+# 获取网关
+#
+
+GW=$(ip route show dev $DEV | awk '/default/ {print $3}')
+
+
+
+if [ -n "$GW" ]
+then
+
+    ip route add default via $GW dev $DEV table $TABLE
+
+else
+
+    ip route add unreachable default table $TABLE
+
+fi
+
+
+;;
+
+esac

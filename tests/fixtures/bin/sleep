@@ -1,0 +1,5 @@
+#!/bin/sh
+# shellcheck shell=dash
+
+# 单元测试不真实等待。
+exit 0

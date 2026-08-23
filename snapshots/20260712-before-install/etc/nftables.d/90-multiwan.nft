@@ -1,0 +1,42 @@
+
+chain multiwan_prerouting {
+
+    type filter hook prerouting priority mangle -150;
+
+    policy accept;
+
+
+    # 已有连接恢复mark
+    ct mark != 0 meta mark set ct mark
+
+
+    # 新连接按入口接口打mark
+
+    iifname "lan101" meta mark set 101
+    iifname "lan102" meta mark set 102
+    iifname "lan103" meta mark set 103
+    iifname "lan104" meta mark set 104
+    iifname "lan105" meta mark set 105
+    iifname "lan106" meta mark set 106
+    iifname "lan107" meta mark set 107
+    iifname "lan108" meta mark set 108
+    iifname "lan109" meta mark set 109
+    iifname "lan110" meta mark set 110
+    iifname "lan111" meta mark set 111
+    iifname "lan112" meta mark set 112
+    iifname "lan113" meta mark set 113
+    iifname "lan114" meta mark set 114
+    iifname "lan115" meta mark set 115
+    iifname "lan116" meta mark set 116
+    iifname "lan117" meta mark set 117
+    iifname "lan118" meta mark set 118
+    iifname "lan119" meta mark set 119
+    iifname "lan120" meta mark set 120
+    iifname "lan121" meta mark set 121
+    iifname "lan122" meta mark set 122
+
+
+    # 保存连接mark
+    ct state new ct mark set meta mark
+}
+
